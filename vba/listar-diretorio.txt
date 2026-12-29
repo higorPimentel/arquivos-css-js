@@ -40,3 +40,101 @@ TrataErro:
     Err.Clear
 
 End Sub
+
+
+Sub extraiPasta()
+
+ultmlinha = Range("A500000").End(xlUp).Row
+indxInicio = Range("C500000").End(xlUp).Row
+
+For n = indxInicio To ultmlinha
+
+
+    strItem = Cells(n, 2)
+    qtdCaract = Len(strItem)
+    indexInit = qtdCaract
+    liberaItem = 0
+    strPasta = ""
+
+    For k = 1 To qtdCaract
+        carct = Mid(strItem, indexInit, 1)
+
+        If carct = "\" Then
+            liberaItem = liberaItem + 1
+        End If
+
+
+        If liberaItem = 1 Then
+            strPasta = strPasta & carct
+        ElseIf liberaItem = 2 Then
+            Exit For
+        End If
+
+        indexInit = indexInit - 1
+    Next
+
+    strPasta = StrReverse(strPasta)
+    strPasta = Replace(strPasta, "\", "")
+    Cells(n, 3) = strPasta
+    Debug.Print n
+    
+
+Next
+
+
+End Sub
+
+
+Sub extraiPasta2()
+
+    Dim ultmlinha As Long
+    Dim indxInicio As Long
+    Dim n As Long
+    Dim strItem As String
+    Dim posicao As Long
+    Dim posicaoAnterior As Long
+
+    ultmlinha = Cells(Rows.Count, "A").End(xlUp).Row
+    indxInicio = Cells(Rows.Count, "C").End(xlUp).Row
+
+    For n = indxInicio To ultmlinha
+
+        strItem = Cells(n, 2).Value
+
+        posicao = InStrRev(strItem, "\")
+
+        If posicao > 0 Then
+
+            posicaoAnterior = InStrRev(strItem, "\", posicao - 1)
+
+            If posicaoAnterior > 0 Then
+                Cells(n, 3).Value = Mid(strItem, posicaoAnterior + 1, posicao - posicaoAnterior - 1)
+            End If
+
+        End If
+
+    Debug.Print n
+    Next n
+
+End Sub
+
+
+
+Sub geraIndx()
+Dim lin, m, indx As Long
+
+indx = 1
+lin = 155868
+
+ultmLin = Range("H500000").End(xlUp).Row
+
+    For m = lin To ultmLin
+        If Rows(m & ":" & m).Hidden = False Then
+            Cells(m, 9) = indx
+            indx = indx + 1
+        End If
+    Next
+
+MsgBox "Finalizado", vbInformation, "..."
+
+End Sub
