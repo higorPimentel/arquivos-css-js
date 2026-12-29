@@ -138,3 +138,28 @@ ultmLin = Range("H500000").End(xlUp).Row
 MsgBox "Finalizado", vbInformation, "..."
 
 End Sub
+
+
+Sub extExt()
+Dim strTexto, extDeef As String
+ultmLinna = Range("A500000").End(xlUp).Row
+    For n = 2 To ultmLinna
+        If Cells(n, 4) = 0 Then
+            strTexto = Cells(n, 2)
+            strTexto = StrReverse(strTexto)
+            extDeef = ""
+            For k = 1 To Len(strTexto)
+                If Mid(strTexto, k, 1) = "." Then
+                    Exit For
+                Else
+                    extDeef = extDeef & Mid(strTexto, k, 1)
+                End If
+            Next k
+            Cells(n, 5) = StrReverse(extDeef)
+        Else
+            Cells(n, 5) = 0
+        End If
+    Debug.Print "indx - " & n
+    Next n
+End Sub
+
